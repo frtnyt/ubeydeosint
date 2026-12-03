@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <title>bulmaca #007 - ubeydenin osint bulmacaları</title>
+    <meta name="description" content="zorluk: ★★★★ | bir haber sitesinde çok eski bir fotoğraf buldum">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ubeydenin osint bulmacaları">
+    <meta property="og:title" content="bulmaca #007 - ubeydenin osint bulmacaları">
+    <meta property="og:description" content="zorluk: ★★★★ | bir haber sitesinde çok eski bir fotoğraf buldum">
+    <meta property="og:url" content="https://frtnyt.github.io/ubeydeosint/bulmaca7.html">
+    <meta property="og:image" content="https://frtnyt.github.io/ubeydeosint/bulmaca7.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="bulmaca #007 - ubeydenin osint bulmacaları">
+    <meta name="twitter:description" content="zorluk: ★★★★ | bir haber sitesinde çok eski bir fotoğraf buldum">
+    <meta name="twitter:image" content="https://frtnyt.github.io/ubeydeosint/bulmaca7.jpg">
+    <style>
+        @font-face {
+            font-family: "Comic Sans Web";
+            src: url("fonts/comic.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Comic Sans Web";
+            src: url("fonts/comicbd.ttf") format("truetype");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ece9d8;
+            color: #000000;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-weight: bold;
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #245edc;
+            background-image: linear-gradient(
+                to bottom,
+                #3d76ef 0%,
+                #245edc 50%,
+                #1a48bc 100%
+            );
+            border-bottom: 1px solid #113285;
+            box-shadow: inset 0 1px 0 #739eff, inset 0 -1px 0 #113285;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            text-shadow: 1px 1px 0px #113285;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .site-logo {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .site-title {
+            font-size: 21px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .xp-back-btn {
+            background: linear-gradient(to bottom, #fcfcfc 0%, #ece9d8 100%);
+            border: 1px solid #245edc;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.15);
+            padding: 6px 14px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000000;
+            text-decoration: none;
+            text-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .xp-back-btn:hover {
+            background: linear-gradient(to bottom, #fffae3 0%, #f4ecbe 100%);
+            border-color: #e68b2c;
+            box-shadow: 0 0 4px rgba(230, 139, 44, 0.6);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 36px auto;
+            padding: 0 24px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .exercise-heading {
+            font-size: 24px;
+            font-weight: bold;
+            color: #245edc;
+            margin-bottom: 16px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+        }
+
+        .xp-textbox {
+            background-color: #ffffff;
+            border: 1px solid #7f9db9;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+            border-radius: 3px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+
+        .desc-text {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .success-banner {
+            background-color: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            padding: 10px 16px;
+            border-radius: 3px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 16px;
+            display: none;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .question-row:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .question-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .answer-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+            width: 160px;
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #7f9db9;
+            border-radius: 2px;
+            padding: 4px 8px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #245edc;
+            box-shadow: 0 0 3px rgba(36, 94, 220, 0.5);
+        }
+
+        input[type="text"]:disabled, button:disabled {
+            background-color: #ece9d8;
+            color: #6d6d6d;
+            border-color: #aca899;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        button {
+            background: linear-gradient(to bottom, #fcfcfc 0%, #ece9d8 100%);
+            color: #000000;
+            border: 1px solid #245edc;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.15);
+            padding: 4px 12px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        button:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #fffae3 0%, #f4ecbe 100%);
+            border-color: #e68b2c;
+            box-shadow: 0 0 4px rgba(230, 139, 44, 0.6), inset 0 1px 0 #ffffff;
+        }
+
+        button:active:not(:disabled) {
+            background: linear-gradient(to bottom, #d4d0c8 0%, #e3dfd4 100%);
+            border-color: #245edc;
+        }
+
+        .status-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            display: none;
+            image-rendering: pixelated;
+        }
+
+        .hint-text {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #222222;
+        }
+
+        .heart-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-left: 2px;
+            image-rendering: pixelated;
+        }
+
+        .hint-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .hint-row .hint-text {
+            margin-top: 0;
+        }
+
+        .hint-btn {
+            background: linear-gradient(to bottom, #fcfcfc 0%, #ece9d8 100%);
+            color: #000000;
+            border: 1px solid #245edc;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.15);
+            padding: 4px 10px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .hint-btn:hover {
+            background: linear-gradient(to bottom, #fffae3 0%, #f4ecbe 100%);
+            border-color: #e68b2c;
+            box-shadow: 0 0 4px rgba(230, 139, 44, 0.6), inset 0 1px 0 #ffffff;
+        }
+
+        .hint-btn:active {
+            background: linear-gradient(to bottom, #d4d0c8 0%, #e3dfd4 100%);
+            border-color: #245edc;
+        }
+
+        .hint-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .img-link-container {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .img-link-container a {
+            color: #245edc;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+
+        .img-link-container a:hover {
+            color: #1a48bc;
+        }
+
+        .image-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .xp-img-frame {
+            background-color: #ffffff;
+            border: 1px solid #7f9db9;
+            border-radius: 2px;
+            padding: 3px;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+            max-width: 100%;
+        }
+
+        .xp-img-frame img {
+            display: block;
+            max-width: 100%;
+            max-height: 480px;
+            height: auto;
+        }
+
+        .video-link-container {
+            border-top: 1px solid #aca899;
+            box-shadow: inset 0 1px 0 #ffffff;
+            padding-top: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .video-btn {
+            background: linear-gradient(to bottom, #fcfcfc 0%, #ece9d8 100%);
+            color: #000000;
+            border: 1px solid #245edc;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.15);
+            padding: 6px 16px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            text-decoration: none;
+        }
+
+        .video-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .video-btn:hover {
+            background: linear-gradient(to bottom, #fffae3 0%, #f4ecbe 100%);
+            border-color: #e68b2c;
+            box-shadow: 0 0 4px rgba(230, 139, 44, 0.6), inset 0 1px 0 #ffffff;
+        }
+
+        .video-btn:active {
+            background: linear-gradient(to bottom, #d4d0c8 0%, #e3dfd4 100%);
+            border-color: #245edc;
+        }
+
+        .video-btn.disabled {
+            background: linear-gradient(to bottom, #ece9d8 0%, #dfdccf 100%);
+            border-color: #aca899;
+            color: #6d6d6d;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        .video-btn.disabled .video-icon {
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        .puzzle-date {
+            font-size: 12px;
+            color: #555555;
+            font-weight: normal;
+        }
+
+        .puzzle-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(to bottom, #fcfcfc 0%, #ece9d8 100%);
+            border: 1px solid #245edc;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.15);
+            padding: 6px 14px;
+            font-family: "Comic Sans MS", "Comic Sans Web", "Comic Neue", sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000000;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        a.nav-btn:hover {
+            background: linear-gradient(to bottom, #fffae3 0%, #f4ecbe 100%);
+            border-color: #e68b2c;
+            box-shadow: 0 0 4px rgba(230, 139, 44, 0.6), inset 0 1px 0 #ffffff;
+        }
+
+        a.nav-btn:active {
+            background: linear-gradient(to bottom, #d4d0c8 0%, #e3dfd4 100%);
+            border-color: #245edc;
+        }
+
+        .nav-btn.disabled {
+            background: linear-gradient(to bottom, #ece9d8 0%, #dfdccf 100%);
+            border-color: #aca899;
+            color: #6d6d6d;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        .nav-btn.disabled img {
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        .nav-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        footer {
+            background-color: #ece9d8;
+            border-top: 1px solid #aca899;
+            box-shadow: inset 0 1px 0 #ffffff;
+            padding: 16px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #333333;
+        }
+
+        footer a {
+            color: #245edc;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <img src="logo.png" alt="Logo" class="site-logo">
+            <a href="index.html" class="site-title">ubeydenin osint bulmacaları</a>
+        </div>
+        <a href="index.html" class="xp-back-btn"><img src="Back.png" alt="" class="back-icon">ana sayfa</a>
+    </header>
+
+    <main class="container">
+
+        <h1 class="exercise-heading">BULMACA #7</h1>
+
+        <div class="xp-textbox">
+            <div id="success-banner" class="success-banner">
+                tebrikler!
+            </div>
+
+            <p class="desc-text"><img src="question.png" alt="question" class="info-icon"><span>bir haber sitesinde çok eski bir fotoğraf buldum</span></p>
+
+            <div class="question-row">
+                <div class="question-text">a) görselde bahsedilen proje başkanı kimdir?</div>
+                <div class="answer-controls">
+                    <input type="text" id="answer-a" placeholder="örn: Aziz Sancar" onkeypress="if(event.key==='Enter') checkAnswer('a')">
+                    <button id="btn-a" onclick="checkAnswer('a')">kontrol et</button>
+                    <img id="icon-a" class="status-icon" alt="status">
+                </div>
+            </div>
+
+            <div class="question-row">
+                <div class="question-text">b) bu görsel kullanılarak paylaşılan haberin alternatif başlığı nedir?</div>
+                <div class="answer-controls">
+                    <input type="text" id="answer-b" placeholder="örn: Google'dan şok haber!" onkeypress="if(event.key==='Enter') checkAnswer('b')">
+                    <button id="btn-b" onclick="checkAnswer('b')">kontrol et</button>
+                    <img id="icon-b" class="status-icon" alt="status">
+                </div>
+            </div>
+
+            <div class="question-row">
+                <div class="question-text">c) bu görsel kullanılarak paylaşılan haberden hemen sonra paylaşılan, aynı kategorideki haberin başlığı nedir?</div>
+                <div class="answer-controls">
+                    <input type="text" id="answer-c" placeholder="örn: Türkiye'de şaşırtıcı haber!" onkeypress="if(event.key==='Enter') checkAnswer('c')">
+                    <button id="btn-c" onclick="checkAnswer('c')">kontrol et</button>
+                    <img id="icon-c" class="status-icon" alt="status">
+                </div>
+            </div>
+
+            <div class="hint-row">
+                <p class="hint-text">kolay gelsin <img src="heart.png" alt="heart" class="heart-icon"></p>
+                <a href="https://forum.chip.com.tr/forum/google-haberler-artik-turkce_t68198.html" target="_blank" rel="noopener" class="hint-btn" id="hint-btn" onclick="setTimeout(function(){document.getElementById('hint-btn').remove();}, 0)"><img src="Search.png" alt="" class="hint-icon">ipucu göster</a>
+            </div>
+        </div>
+
+        <div class="img-link-container">
+            <a href="bulmaca7.jpg" target="_blank">fotoğrafı tam ekranda görüntülemek için tıklayın</a>
+        </div>
+
+        <div class="image-wrapper">
+            <div class="xp-img-frame">
+                <img src="bulmaca7.jpg" alt="Bulmaca 7 Fotoğrafı">
+            </div>
+        </div>
+
+        <div class="video-link-container">
+            <div><span class="video-btn disabled"><img src="wmp9.png" alt="" class="video-icon">video çözümü henüz yok</span></div>
+            <div class="puzzle-date">bulmaca tarihi: 3 aralık 2026</div>
+            <div class="puzzle-nav">
+                <a href="bulmaca6.html" class="nav-btn"><img src="Back.png" alt="" class="nav-icon">Önceki</a>
+                <span class="nav-btn disabled">Sonraki<img src="Forward.png" alt="" class="nav-icon"></span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy;  2026 ubeyde yasir ergat | iletişim: <a href="mailto:firtina.ubik@gmail.com">firtina.ubik@gmail.com</a>
+    </footer>
+
+    <script>
+        const correctAnswers = {
+            'a': ["Prof. Dr. Fikrettin Şahin", "Dr. Fikrettin Şahin", "Fikrettin Şahin"],
+            'b': ["Google'dan al haberi", "Google'dan al haberi!", "Google’dan al haberi", "Google’dan al haberi!"],
+            'c': ["Rus hacker saldırılarında Türkiye iddiası"]
+        };
+
+        // turkce karakterleri ve buyuk/kucuk harf farklarini yok sayar
+        function normalize(str) {
+            return str
+                .trim()
+                .toLocaleLowerCase('tr')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/ı/g, 'i')
+                .replace(/\s+/g, ' ');
+        }
+
+        function isCorrect(qKey, userVal) {
+            return correctAnswers[qKey].some(a => normalize(a) === userVal);
+        }
+
+        const solvedQuestions = new Set();
+        const totalQuestions = 3;
+
+        function checkAnswer(qKey) {
+            const inputField = document.getElementById(`answer-${qKey}`);
+            const submitBtn = document.getElementById(`btn-${qKey}`);
+            const iconImg = document.getElementById(`icon-${qKey}`);
+            const userVal = normalize(inputField.value);
+
+            if (userVal === "") {
+                iconImg.style.display = "none";
+                return;
+            }
+
+            iconImg.style.display = "block";
+
+            if (isCorrect(qKey, userVal)) {
+                iconImg.src = "check.png";
+                inputField.disabled = true;
+                submitBtn.disabled = true;
+
+                if (!solvedQuestions.has(qKey)) {
+                    solvedQuestions.add(qKey);
+                }
+
+                if (solvedQuestions.size === totalQuestions) {
+                    document.getElementById('success-banner').style.display = "block";
+                }
+            } else {
+                iconImg.src = "wrong.png";
+            }
+        }
+    </script>
+
+</body>
+</html>
