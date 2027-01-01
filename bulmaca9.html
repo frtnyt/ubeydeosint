@@ -14,11 +14,12 @@
     <meta property="og:title" content="bulmaca #009 - ubeydenin osint bulmacaları">
     <meta property="og:description" content="zorluk: ★★ | mutlu yıllar">
     <meta property="og:url" content="https://frtnyt.github.io/ubeydeosint/bulmaca9.html">
-    <meta property="og:image" content="https://frtnyt.github.io/ubeydeosint/bulmaca9.jpg">
+    <meta property="og:image" content="https://frtnyt.github.io/ubeydeosint/bulmaca9.jpg?v=2">
+    <meta property="og:image:type" content="image/jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="bulmaca #009 - ubeydenin osint bulmacaları">
     <meta name="twitter:description" content="zorluk: ★★ | mutlu yıllar">
-    <meta name="twitter:image" content="https://frtnyt.github.io/ubeydeosint/bulmaca9.jpg">
+    <meta name="twitter:image" content="https://frtnyt.github.io/ubeydeosint/bulmaca9.jpg?v=2">
     <style>
         @font-face {
             font-family: "Comic Sans Web";
@@ -177,6 +178,29 @@
             font-size: 16px;
             display: none;
             box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .warning-banner {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 10px 16px;
+            border-radius: 3px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .warning-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
         .question-row {
@@ -522,6 +546,11 @@
         <h1 class="exercise-heading">BULMACA #9</h1>
 
         <div class="xp-textbox">
+            <div class="warning-banner">
+                <img src="Alert.png" alt="uyarı" class="warning-icon">
+                <span>bu bulmacayı tamamlamak için gerekli bir veya birden fazla siteye şu anda erişilemiyor, daha sonra tekrar çözmeyi deneyin. (01/01/2027)</span>
+            </div>
+
             <div id="success-banner" class="success-banner">
                 tebrikler!
             </div>
